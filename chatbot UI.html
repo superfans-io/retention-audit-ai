@@ -28,7 +28,7 @@
   #ra-engine-section #ra-main-title {
     font-size: 15pt !important; font-weight: 700 !important; color: #FAF6FF !important;
     font-family: inherit !important; line-height: 1.35 !important; letter-spacing: -0.02em !important;
-    margin: 0 0 20px !important; padding: 0 44px 0 0 !important; text-align: left !important;
+    margin: 0 0 20px !important; padding: 0 130px 0 0 !important; text-align: left !important;
     text-transform: none !important; border: none !important; background: none !important;
   }
 
@@ -45,11 +45,13 @@
   /* ── End session button ── */
   #ra-end-session {
     position: absolute !important; top: 20px !important; right: 20px !important;
-    width: 32px !important; height: 32px !important; border-radius: 50% !important;
+    height: 32px !important; border-radius: 999px !important;
     background: rgba(238,224,254,0.08) !important; border: 1px solid rgba(238,224,254,0.15) !important;
-    color: rgba(238,224,254,0.7) !important; font-size: 16pt !important; font-weight: 400 !important;
+    color: rgba(238,224,254,0.7) !important; font-size: 9pt !important; font-weight: 700 !important;
+    text-transform: uppercase !important; letter-spacing: 0.05em !important;
     line-height: 1 !important; display: flex !important; align-items: center !important; justify-content: center !important;
-    cursor: pointer !important; z-index: 2 !important; padding: 0 !important; margin: 0 !important;
+    cursor: pointer !important; z-index: 2 !important; padding: 0 14px !important; margin: 0 !important;
+    white-space: nowrap !important; font-family: inherit !important;
     transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease !important;
   }
   #ra-end-session:hover {
@@ -440,7 +442,7 @@
     <svg class="ra-brand-watermark" aria-hidden="true"><use href="#ra-glyph"></use></svg>
   </div>
 
-  <button type="button" id="ra-end-session" onclick="raEndSession()" aria-label="End session">×</button>
+  <button type="button" id="ra-end-session" onclick="raEndSession()" aria-label="Start a new audit">New Audit</button>
 
   <div class="ra-brand-tag">
     <svg aria-hidden="true"><use href="#ra-glyph"></use></svg>
