@@ -214,10 +214,37 @@
   }
   @keyframes raHalfwayPop { from{opacity:0;transform:scale(0.92)} to{opacity:1;transform:scale(1)} }
 
-  #ra-analysis-progress { display: none; margin-bottom: 16px; }
-  .ra-analysis-step { display: flex; align-items: center; gap: 10px; padding: 6px 0; }
-  .ra-analysis-step.active { color: #FAF6FF !important; }
+  #ra-analysis-progress {
+    display: none; margin: 4px 0 20px 6px; padding-left: 24px;
+    border-left: 2px solid rgba(238,224,254,0.15);
+  }
+  .ra-analysis-step {
+    position: relative; display: flex; align-items: center; padding: 7px 0;
+    color: rgba(238,224,254,0.4) !important; transition: color 0.3s ease;
+  }
+  .ra-analysis-step.active { color: #FAF6FF !important; font-weight: 600 !important; }
   .ra-analysis-step.done { color: #915EE9 !important; }
+  .ra-step-icon {
+    position: absolute !important; left: -31px !important; top: 50% !important; margin-top: -8px !important;
+    width: 16px !important; height: 16px !important; border-radius: 50% !important; flex-shrink: 0;
+    border: 2px solid rgba(238,224,254,0.25) !important; background: #0D0915 !important;
+    display: flex !important; align-items: center !important; justify-content: center !important;
+    transition: border-color 0.3s ease, background 0.3s ease !important;
+  }
+  .ra-analysis-step.active .ra-step-icon {
+    border-color: rgba(145,94,233,0.2) !important;
+    border-top-color: #915EE9 !important;
+    background: transparent !important;
+    animation: raStepSpin 0.7s linear infinite;
+  }
+  .ra-analysis-step.done .ra-step-icon {
+    border-color: #915EE9 !important; background: #915EE9 !important;
+  }
+  .ra-analysis-step.done .ra-step-icon::after {
+    content: ''; width: 4px; height: 8px; border: solid #FAF6FF; border-width: 0 2px 2px 0;
+    transform: rotate(45deg) translate(-1px,-1px);
+  }
+  @keyframes raStepSpin { to { transform: rotate(360deg); } }
 
   /* ── Chat zone ── */
   #ra-chat-zone { display: flex; flex-direction: column; min-height: 80px; }
@@ -446,9 +473,8 @@
 
   <div class="ra-brand-tag">
     <svg aria-hidden="true"><use href="#ra-glyph"></use></svg>
-    <span>Superfans AI</span>
+    <span>Agent LTV</span>
   </div>
-
   <h1 id="ra-main-title">What brand are we auditing today?</h1>
 
   <div id="ra-progress-wrap">
@@ -462,9 +488,9 @@
   <div id="ra-halfway-msg">Halfway there..</div>
 
   <div id="ra-analysis-progress">
-    <div class="ra-analysis-step" id="ra-step-1">Researching your brand online</div>
-    <div class="ra-analysis-step" id="ra-step-2">Analyzing your retention stack</div>
-    <div class="ra-analysis-step" id="ra-step-3">Building your personalized audit</div>
+    <div class="ra-analysis-step" id="ra-step-1"><span class="ra-step-icon" aria-hidden="true"></span>Researching your brand online</div>
+    <div class="ra-analysis-step" id="ra-step-2"><span class="ra-step-icon" aria-hidden="true"></span>Analyzing your retention stack</div>
+    <div class="ra-analysis-step" id="ra-step-3"><span class="ra-step-icon" aria-hidden="true"></span>Building your personalized audit</div>
   </div>
 
   <div id="ra-choices"></div>
