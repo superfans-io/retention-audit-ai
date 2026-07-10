@@ -171,8 +171,16 @@
     border-radius: 0 10px 10px 0 !important;
   }
   #ra-engine-section table {
-    width: 100% !important; border-collapse: collapse !important; margin: 14px 0 24px !important;
+    width: 100% !important; table-layout: fixed !important; border-collapse: collapse !important; margin: 14px 0 24px !important;
   }
+  #ra-engine-section th, #ra-engine-section td {
+    overflow-wrap: normal !important; word-break: normal !important; hyphens: none !important;
+    vertical-align: top !important; border-right: 1px solid rgba(238,224,254,0.08) !important;
+  }
+  #ra-engine-section th:last-child, #ra-engine-section td:last-child { border-right: none !important; }
+  #ra-engine-section th:nth-child(1), #ra-engine-section td:nth-child(1) { width: 28% !important; }
+  #ra-engine-section th:nth-child(2), #ra-engine-section td:nth-child(2) { width: 20% !important; }
+  #ra-engine-section th:nth-child(3), #ra-engine-section td:nth-child(3) { width: 52% !important; }
   #ra-engine-section th {
     background: rgba(145,94,233,0.15) !important; padding: 10px 12px !important;
     text-transform: uppercase !important; font-size: 10pt !important; letter-spacing: 0.05em !important;
@@ -264,7 +272,7 @@
   }
   #ra-input-container:focus-within { border-color: #915EE9 !important; box-shadow: 0 0 24px rgba(145,94,233,0.25) !important; }
   #ra-inp {
-    flex: 1; background: transparent !important; border: none !important; outline: none !important;
+    flex: 1; min-width: 0 !important; background: transparent !important; border: none !important; outline: none !important;
     color: #FAF6FF !important; padding: 12px 0 !important;
   }
   #ra-inp::placeholder { color: rgba(238,224,254,0.45) !important; }
@@ -459,6 +467,10 @@
 
   @media (max-width: 520px) {
     #ra-engine-section .ra-summary-row { grid-template-columns: 1fr !important; }
+    #ra-engine-section th, #ra-engine-section td { font-size: 9pt !important; padding: 8px !important; }
+    #ra-engine-section th:nth-child(1), #ra-engine-section td:nth-child(1) { width: 42% !important; }
+    #ra-engine-section th:nth-child(2), #ra-engine-section td:nth-child(2) { width: 26% !important; }
+    #ra-engine-section th:nth-child(3), #ra-engine-section td:nth-child(3) { width: 32% !important; }
   }
 </style>
 
